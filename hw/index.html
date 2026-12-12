@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>He was born</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&display=swap">
+<style>
+#hello_image {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer; 
+    -webkit-filter: drop-shadow(5px 5px 5px #4682B4);
+    filter: drop-shadow(5px 5px 5px #4682B4);
+}
+body {
+    background-color: rgba(173, 216, 230, 0.5);
+    transition: background 1s ease;
+}
+
+.gradient-bg {
+    background: linear-gradient(
+        45deg, 
+        #ff6b6b, #feca57, #48dbfb, #ff9ff3, #54a0ff
+    );
+    background-size: 400% 400%;
+    animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.container {
+    text-align: center;
+    color: magenta;
+    text-shadow: 0 0 3px #FF0000, 0 0 5px #0000FF;
+}
+.centered {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+#corner-video {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 200px;
+    height: auto;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.5s ease;
+    pointer-events: none;
+    z-index: 9999;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+.show-video {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+}
+#demo {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: "Bitcount Grid Double", monospace;
+    font-size: 30px;
+    color: blue;
+}
+
+.rotate {
+    animation: rotateAndScale 4s infinite linear;
+}
+
+@keyframes rotateAndScale {
+    0% { 
+        transform: rotate(0deg) scale(1); 
+    }
+    50% {
+        transform: rotate(180deg) scale(2);
+    }
+    100% { 
+        transform: rotate(360deg) scale(1); 
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div id="hello_image">
+        <img id="scratch_img" src="images/scratch.png" width="50%" height="auto">
+    </div>
+</div>
+
+<p id="demo"></p>
+
+<script>
+var isAudioPlayed = false;
+
+function handleMainClick() {
+    if (!isAudioPlayed) {
+        var audio = new Audio('images/luntik.mp3');
+        audio.play();
+        isAudioPlayed = true;
+    }
+
+    document.getElementById("demo").innerHTML = "I was borned, Hello World!";
+
+    document.getElementById("scratch_img").classList.add("rotate");
+    document.body.classList.add("gradient-bg");
+    document.getElementById("corner-video").classList.add("show-video");
+}
+
+document.getElementById("hello_image").addEventListener("click", handleMainClick);
+
+</script>
+
+<video id="corner-video" src="images/rickroll.mp4" autoplay loop muted playsinline>
+</video>
+</body>
+</html>
